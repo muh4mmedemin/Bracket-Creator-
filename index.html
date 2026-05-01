@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Masa Tenisi Turnuva Bracket</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-bg"></div>
+    <main class="app-shell">
+      <section class="panel">
+        <h1>Masa Tenisi Bracket</h1>
+        <p class="subtitle">Oyuncuları gir, bracketi oluştur, kazananları tıklayarak ilerlet.</p>
+
+        <label for="tournamentName">Turnuva Adı</label>
+        <input id="tournamentName" type="text" placeholder="Örn: Bahar Kupası 2026" />
+
+        <label for="formatSelect">Turnuva Turu</label>
+        <select id="formatSelect">
+          <option value="single">Tek Eleme (Bracket)</option>
+          <option value="playin">Tek Eleme (Az BYE / On Eleme)</option>
+          <option value="double">Cift Eleme (Lower Bracket)</option>
+          <option value="swiss">Isvicre Usulu</option>
+          <option value="roundrobin">Lig Usulu (Round Robin)</option>
+        </select>
+
+        <div id="swissRoundsWrap" class="control-row hidden">
+          <label for="swissRounds">Isvicre Tur Sayisi</label>
+          <input id="swissRounds" type="number" min="1" max="9" value="3" />
+        </div>
+
+        <label for="playersInput">Oyuncular (her satıra bir isim)</label>
+        <textarea
+          id="playersInput"
+          rows="10"
+          placeholder="Ali\nAyşe\nMehmet\nZeynep"
+        ></textarea>
+
+        <div class="actions">
+          <button id="generateBtn" class="btn btn-primary">Bracket Oluştur</button>
+          <button id="resetBtn" class="btn btn-ghost">Sıfırla</button>
+          <button id="authBtn" class="btn btn-dark">Kilidi Ac</button>
+          <button id="themeToggleBtn" class="btn btn-ghost">Dark Mod</button>
+          <button id="fullscreenBtn" class="btn btn-ghost">Tam Ekran Bracket</button>
+          <button id="captureBtn" class="btn btn-dark">Goruntu Al</button>
+        </div>
+
+        <small>
+          Not: Tek elemede BYE otomatik eklenir. Isvicre ve Ligde en az 4 oyuncu onerilir.
+        </small>
+
+        <div id="bestOfPanel" class="bestof-panel hidden">
+          <h3>Tur Best Of Ayarlari</h3>
+          <div id="bestOfEditor" class="bestof-editor"></div>
+        </div>
+      </section>
+
+      <section class="bracket-area">
+        <header class="bracket-header">
+          <h2 id="titlePreview">Turnuva Bracketi</h2>
+          <p>Kazanacak oyuncunun ismine tıkla. İstersen skor da girebilirsin.</p>
+        </header>
+
+        <div id="championBanner" class="champion hidden"></div>
+        <div id="bracketRoot" class="bracket-root">
+          <div class="empty-state">Bracketi görmek için soldan oyuncuları girip oluştur.</div>
+        </div>
+      </section>
+    </main>
+
+    <button id="exitFullscreenBtn" class="exit-fullscreen-btn hidden" type="button">
+      Tam Ekrandan Cik
+    </button>
+    <div id="fullscreenZoomControls" class="fullscreen-zoom-controls hidden">
+      <button id="zoomOutBtn" type="button">-</button>
+      <button id="zoomResetBtn" type="button">100%</button>
+      <button id="zoomInBtn" type="button">+</button>
+    </div>
+
+    <div id="passwordModal" class="password-modal hidden">
+      <div class="password-modal-card">
+        <h3>Kilit Ac</h3>
+        <p>Sifreyi girerek duzenleme modunu ac.</p>
+        <input id="passwordInput" type="password" placeholder="Sifre" autocomplete="current-password" />
+        <div class="password-modal-actions">
+          <button id="passwordCancelBtn" type="button" class="btn btn-ghost">Iptal</button>
+          <button id="passwordSubmitBtn" type="button" class="btn btn-primary">Onayla</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
