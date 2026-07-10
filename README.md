@@ -16,3 +16,6 @@ Basit ve kayıtsız bir turnuva bracket sitesi.
 - Oyuncu sayısı 2, 4, 8, 16, 32 değilse sistem otomatik `BYE` ekler.
 - Kayıt sistemi, giriş sistemi veya veritabanı yoktur.
 - Tüm çalışma tarayıcı içinde olur.
+
+
+Bu proje ai ile yapılmıştır, kullanımı çok basit bir sistemdir.
